@@ -2,9 +2,9 @@
 
 # WRCP-Todo
 
-Organiza tus proyectos y actividades en Windows y Android, con tablero, historial y sincronización cifrada entre tus equipos.
+Organiza tus proyectos y actividades en Windows, Android, iPhone y el navegador, con tablero, historial y sincronización cifrada entre tus equipos.
 
-**[Descargar la última versión](https://github.com/wrcp20/wrcp-todo/releases/latest)**
+**[Descargar para Windows y Android](https://github.com/wrcp20/wrcp-todo/releases/latest)** · **[Abrir la versión web](https://wrcp-todo.pages.dev)**
 
 Este repositorio tiene la documentación y las descargas. El código de la aplicación no es público.
 
@@ -25,16 +25,29 @@ Este repositorio tiene la documentación y las descargas. El código de la aplic
 |---|---|---|
 | **Windows** | `WRCP-Todo-<versión>-Instalador.exe` | Windows 10 u 11 de 64 bits. No pide permisos de administrador |
 | **Android** | `WRCP-Todo-<versión>.apk` | Celular de 64 bits (arm64) |
+| **iPhone, iPad y otros** | [wrcp-todo.pages.dev](https://wrcp-todo.pages.dev) | Un navegador actualizado y una cuenta |
 
 - **Windows** puede mostrar «Windows protegió su PC», porque el instalador no tiene firma comercial. Toca **Más información** y **Ejecutar de todas formas**.
 - **Android** pide permiso para instalar desde fuera de Play Store.
 - El navegador integrado necesita WebView2 en Windows; Windows 11 ya lo trae.
 
+En **iPhone**, abre la dirección en Safari, toca **Compartir** y **Agregar a inicio**, y entra desde el icono nuevo. La versión web necesita internet para abrirse y no tiene el navegador con pestañas.
+
 Descarga la app solo desde aquí. Cada versión publica la suma SHA-256 de sus archivos. En Windows puedes comprobarla con PowerShell:
 
 ```powershell
-Get-FileHash .\WRCP-Todo-1.4.2-Instalador.exe
+Get-FileHash .\WRCP-Todo-1.5.0-Instalador.exe
 ```
+
+## Probar y activar
+
+La app se descarga libre. Sin activar es una **versión de prueba**: 1 proyecto y 5 actividades, en un solo equipo. Para usarla completa:
+
+1. Crea tu cuenta en la app, con tu correo y una clave.
+2. Pide la activación al contacto que muestra la app, indicando ese correo.
+3. Cuando la activen, la app se desbloquea sola y conserva lo que hiciste.
+
+Puedes exportar tus datos en cualquier momento, también sin activar.
 
 ## Actualizar
 

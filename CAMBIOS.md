@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.5.0 (2026-12-29)
+
+- **Versión web** para iPhone, iPad y navegadores, con la misma cuenta y los mismos proyectos. También guarda los datos cifrados.
+- **Activación:** sin activar, la app es una prueba de 1 proyecto y 5 actividades. Quien ya tenía más conserva todo y puede editarlo y exportarlo.
+- **Mostrar clave:** un ojo en todos los campos de clave.
+- **Olvidé mi clave** explica dónde usar el código de recuperación.
+- **Bloqueo por inactividad** a los 15 minutos, sin perder lo que estabas escribiendo.
+- El teclado no aprende tus claves. En Android 13 o posterior, la app sale en blanco en la lista de apps recientes.
+- El aviso de privacidad explica la activación y el riesgo propio de la versión web.
+
 ## 1.4.2 (2026-12-29)
 
 - **Cerrar sesión** (menú ⋮ y pantalla Cuenta): quita los datos de ese equipo y lo deja listo para otra cuenta, solo si el servidor ya los tiene todos.
