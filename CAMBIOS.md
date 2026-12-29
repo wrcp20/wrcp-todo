@@ -1,0 +1,76 @@
+# Cambios
+
+## 1.4.2 (2026-12-29)
+
+- **Cerrar sesión** (menú ⋮ y pantalla Cuenta): quita los datos de ese equipo y lo deja listo para otra cuenta, solo si el servidor ya los tiene todos.
+- **Bloquear ahora**: vuelve a la pantalla de la clave sin esperar, con o sin cuenta.
+- Corregido: tras un error la app reintentaba sin parar. Ahora espera 1, 2, 5 y 15 minutos; «Sincronizar ahora» y volver a la app reintentan enseguida.
+- El último error se sigue viendo mientras reintenta. Si el servidor rechaza algo desconocido, dice que los cambios siguen en el equipo y muestra el código técnico.
+- Con la verificación de seguridad mal configurada en el servidor, el aviso lo dice en vez de pedir otro intento.
+
+## 1.4.1 (2026-12-29)
+
+- La app pasa a llamarse **WRCP-Todo**. Es la misma app: se actualiza encima, con los mismos datos, cuenta y clave.
+- En Windows el instalador reutiliza la carpeta ya instalada y cambia los accesos directos «Actividades» por «WRCP-Todo». Si la anclaste a la barra de tareas o a Inicio, vuelve a anclarla para ver el nombre nuevo.
+- Los archivos publicados pasan a ser `WRCP-Todo-<versión>.apk` y `WRCP-Todo-<versión>-Instalador.exe`.
+- Icono nuevo en Android, Windows y web: una W que termina en visto. En Android 13 o posterior admite los iconos temáticos.
+- El respaldo exportado se llama `wrcp-todo_<fecha>.xml`. El formato no cambia y los respaldos anteriores se siguen importando.
+- Espacio por cuenta: 20 MB cifrados, con aviso al 80 %. Con la cuenta llena o suspendida, lo local sigue funcionando.
+- **Borrar mi cuenta**: elimina todo del servidor; los datos de cada equipo se quedan y se abren con la misma clave.
+- Administración: un administrador, nombrado en el servidor, ve las cuentas y puede suspenderlas. No puede leer proyectos ni claves.
+- Captcha opcional con Cloudflare Turnstile (página en `web_captcha/`).
+- Aviso de privacidad en `PRIVACIDAD.md` y dentro de la app; hay que leerlo para crear una cuenta.
+
+## 1.4.0 (2026-12-28)
+
+No se publicó: sus cambios llegan con la 1.4.1.
+
+- Cuenta opcional con correo y clave: los mismos proyectos en el exe de Windows y en el APK, sincronizados y cifrados en el equipo. El servidor no puede leerlos.
+- La app sigue funcionando sin internet; los cambios se suben al volver la conexión.
+- Los equipos con datos se unen a la cuenta sin recifrar su base. **Usar solo en este equipo** mantiene la clave maestra.
+- Cambio de clave y código de recuperación.
+- Recordatorio semanal para hacer el respaldo XML, en exe, APK y web. Tras actualizar aparece la primera vez que abres la app.
+- Antes de convertir los datos se guarda una copia cifrada, `actividades-v2.db`. La 1.3.0 no abre la base convertida.
+
+## 1.3.0 (2026-12-28)
+
+- Vista de tablero en cada proyecto, con arrastre en pantallas anchas y **Mover a…**.
+- Tipos de actividad con sus propias etapas (General, Desarrollo, Migración de BDD, Configuración), editables desde la app.
+- Pasos por actividad, con aviso al avanzar si quedan sin marcar.
+- Proyectos ocultos, a la vista solo tras abrir el candado con la clave maestra.
+- Prioridad, ambiente, versión y enlace en cada actividad.
+- El historial muestra tipo, etapa y cuánto duró en cada una.
+- El reporte PDF permite elegir tipos y añade etapas, datos técnicos y pasos.
+- Antes de convertir los datos se guarda una copia cifrada, `actividades-v1.db`.
+- **No se puede volver a la 1.2.1** después de convertir los datos, salvo usando esa copia.
+- Los respaldos XML pasan a la versión 2: **no se pueden importar en versiones anteriores**. Los de la versión 1 se siguen importando.
+
+## 1.2.1 (2026-12-27)
+
+- El menú Sitios ahora se administra y se descarga desde Supabase. La copia guardada por versiones anteriores sigue sirviendo sin conexión.
+
+## 1.2.0 (2026-12-27)
+
+- El navegador con pestañas y el menú Sitios ahora también están en Android.
+- Las sesiones web del celular quedan en el almacenamiento privado de la app, fuera de la base cifrada; el borrado de sesiones y datos funciona igual que en Windows.
+- Descargas desde el navegador: se guardan donde elijas, con la sesión del sitio y solo desde direcciones permitidas.
+- Botón Atrás del celular: retrocede la página, vuelve a Actividades y sale.
+- Diseño para pantallas angostas, con menú ⋮.
+- La app de Android ahora pide el permiso de internet.
+
+## 1.1.0 (2026-12-27)
+
+- Navegador con pestañas en el exe de Windows.
+- Menú de sitios administrado en la web, en el botón Sitios de ambas secciones.
+- Cada pestaña limitada a su sitio y subdominios (más los dominios siempre permitidos); lo externo se abre en el navegador normal.
+- Botón para cerrar sesiones y borrar datos del navegador.
+
+## 1.0.0 (2026-12-26)
+
+- Proyectos y actividades con estados Pendiente, En proceso y Terminado, e historial con fechas.
+- Detalles y observaciones por actividad.
+- Datos cifrados con clave maestra.
+- Respaldo en XML: exportar e importar.
+- Reporte PDF por proyecto y estados.
+- Temas claro, oscuro y automático.
+- APK firmado e instalador de Windows.
