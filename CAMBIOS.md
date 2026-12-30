@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.5.1 (2026-12-29)
+
+- **Recuperar la cuenta desde cualquier equipo:** **Olvidé mi clave** pide el correo y el código de recuperación, y deja poner otra clave. Se cierran las demás sesiones y recibes un código nuevo.
+- **Si ya tenías cuenta, genera un código nuevo.** La app te lo pide: el anterior solo sirve en un equipo ya conectado. Generar un código pide tu clave.
+- Al recuperar la cuenta o cambiar la clave, los demás equipos dejan de sincronizar enseguida.
+- **Menú de sitios:** el administrador puede cambiarlo desde la app, con sitios nuevos.
+- **Administración:** cada cuenta tiene una sola acción, Activar o Desactivar. Desactivar no borra nada.
+- El aviso de privacidad explica la recuperación, quién decide el menú y que el código de la app no es público.
+
 ## 1.5.0 (2026-12-29)
 
 - **Versión web** para iPhone, iPad y navegadores, con la misma cuenta y los mismos proyectos. También guarda los datos cifrados.

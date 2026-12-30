@@ -7,9 +7,10 @@ App WRCP-Todo. Fecha del aviso: 29 de diciembre de 2026.
 - Sin una cuenta activada por el administrador, la app es una versión de prueba: 1 proyecto y 5 actividades. La versión web además necesita cuenta.
 - La cuenta activada sincroniza tus equipos.
 - Con cuenta, tus datos se cifran antes de salir: el servidor no puede leerlos.
+- El código de la app no es público. La app y su documentación se descargan del repositorio público https://github.com/wrcp20/wrcp-todo.
 - Tu correo y datos técnicos se usan para darte el servicio y protegerlo. No hay publicidad ni analítica.
 - El administrador ve tu correo, fechas, espacio usado y si tu cuenta está activada o espera activación, no tus proyectos.
-- Si olvidas la clave y pierdes tus equipos, solo un respaldo XML los recupera.
+- Si olvidas la clave, con tu correo y tu código de recuperación pones otra desde cualquier equipo. Sin el código ni un equipo que siga abierto, solo un respaldo XML recupera tus datos.
 - Puedes ver, llevarte y borrar tus datos, y reclamar.
 - Responsable: quien administra el servidor. Contacto: el correo aparece dentro de la app<!--contacto-->.
 
@@ -43,9 +44,10 @@ Solo si creas una cuenta:
 - Tu correo, la fecha de registro y la de tu último ingreso.
 - Una huella de la contraseña con la que el servidor te reconoce. Esa contraseña se calcula en tu equipo a partir de tu clave: tu clave no sale de él.
 - La llave de tu cuenta, envuelta con tu clave y con tu código de recuperación.
+- Una huella del código de recuperación, para comprobar que quien pide recuperar la cuenta lo tiene: con ella no se abre nada. El código no sale de tu equipo; al recuperar, el equipo envía una prueba calculada a partir de él, que no sirve para abrir tus datos.
 - Si tu cuenta está activada o espera activación. Mientras espera, el servidor no recibe tus proyectos.
 - Tus datos, cifrados en tu equipo, incluidos los que borraste (como una marca cifrada de borrado). Solo con la cuenta activada.
-- Cuánto ocupas, cuántos registros tienes y si tu cuenta está suspendida.
+- Cuánto ocupas y cuántos registros tienes.
 - Por cada sesión abierta, la dirección IP, el identificador del programa que se conecta y las horas.
 
 ## Qué puede ver el servidor y qué no
@@ -58,8 +60,8 @@ El cifrado protege según lo fuerte que sea tu clave: quien obtuviera una copia 
 
 ## Para qué se usan y con qué base
 
-- Correo, huella de la contraseña, llaves envueltas y datos cifrados: para darte la cuenta y sincronizar tus equipos. Base: prestar el servicio que pides al crear la cuenta (RGPD, art. 6.1.b; Ley Orgánica de Protección de Datos Personales de Ecuador, art. 7, numeral 5).
-- Dirección IP, sesiones, registros técnicos, verificación contra robots, límites de espacio y suspensión: para proteger el servicio y que una persona no agote el espacio de las demás. Base: interés legítimo (RGPD, art. 6.1.f; LOPDP, art. 7, numeral 8).
+- Correo, huellas de la contraseña y del código, llaves envueltas y datos cifrados: para darte la cuenta, sincronizar tus equipos y que puedas recuperarla. Base: prestar el servicio que pides al crear la cuenta (RGPD, art. 6.1.b; Ley Orgánica de Protección de Datos Personales de Ecuador, art. 7, numeral 5).
+- Dirección IP, sesiones, registros técnicos, verificación contra robots y límites de espacio: para proteger el servicio y que una persona no agote el espacio de las demás. Base: interés legítimo (RGPD, art. 6.1.f; LOPDP, art. 7, numeral 8).
 - La lista de cuentas que ve el administrador, con su correo y si esperan activación: para decidir quién usa la app completa y administrar el servicio. Base: interés legítimo.
 
 No se usan para otra cosa.
@@ -70,8 +72,8 @@ Dar tu correo y una clave es necesario para tener cuenta; si no quieres darlos, 
 
 - **Supabase** (Supabase Pte. Ltd.): aloja las cuentas, la base de datos y el menú de Sitios. Trata los datos por encargo del responsable. Según su política, puede tratarlos en Estados Unidos, Singapur y otros países donde opera, que pueden no proteger los datos igual que el tuyo. https://supabase.com/privacy
 - **Cloudflare Pages** (Cloudflare, Inc.): sirve la versión web. Como cualquier sitio, ve tu dirección IP, el navegador y qué archivos pide. No recibe tu correo, tu clave ni tus datos. La página no carga nada de otros sitios, salvo tu servidor de Supabase y la verificación de Turnstile.
-- **Cloudflare Turnstile** (Cloudflare, Inc.): interviene cuando la app muestra la verificación de seguridad, para comprobar que eres una persona: al crear la cuenta, entrar en un equipo nuevo, entrar con una clave cambiada en otro equipo, cambiar la clave, borrar la cuenta o volver a entrar. Recibe señales técnicas de tu equipo, como la dirección IP, las características de la conexión cifrada, el identificador del navegador y la página desde la que se pide; según Cloudflare, las usa para detectar robots y para mejorar esa detección. No recibe tu correo, tu clave ni tus datos. En el exe y el APK la verificación es una página aparte, que también sirve Cloudflare; en la web se muestra dentro de la propia app. Su anexo de privacidad: https://www.cloudflare.com/turnstile-privacy-policy/
-- **El menú de Sitios:** con la cuenta activada, la app lo descarga de Supabase cada vez que entras. Supabase ve entonces tu dirección IP. En la versión de prueba no se usa.
+- **Cloudflare Turnstile** (Cloudflare, Inc.): interviene cuando la app muestra la verificación de seguridad, para comprobar que eres una persona: al crear la cuenta, entrar en un equipo nuevo (también después de recuperarla), entrar con una clave cambiada en otro equipo, cambiar la clave, guardar un código de recuperación nuevo, borrar la cuenta, volver a entrar o, si eres administrador, guardar el menú de Sitios. Recibe señales técnicas de tu equipo, como la dirección IP, las características de la conexión cifrada, el identificador del navegador y la página desde la que se pide; según Cloudflare, las usa para detectar robots y para mejorar esa detección. No recibe tu correo, tu clave ni tus datos. En el exe y el APK la verificación es una página aparte, que también sirve Cloudflare; en la web se muestra dentro de la propia app. Su anexo de privacidad: https://www.cloudflare.com/turnstile-privacy-policy/
+- **El menú de Sitios:** con la cuenta activada, la app lo descarga de Supabase cada vez que entras. Supabase ve entonces tu dirección IP. En la versión de prueba no se usa. Qué enlaces tiene lo decide el administrador, que puede cambiarlo para todas las personas: comprueba la dirección antes de escribir una contraseña en un sitio.
 - **Los sitios que abres en el Navegador** (en la web, en una pestaña nueva) reciben tus datos según sus propias políticas. Los componentes del sistema que muestran las páginas (Android System WebView y Microsoft Edge WebView2) se rigen por las condiciones de Google y de Microsoft.
 
 ## Cuánto se conserva
@@ -96,17 +98,17 @@ No se toman decisiones sobre ti ni se hacen perfiles de forma automática. La ve
 ## Qué se puede recuperar y qué no
 
 - Pierdes un equipo, tienes cuenta y recuerdas la clave: **sí**, entra en otro equipo.
-- Olvidas la clave, tienes el código y un equipo ya conectado: **sí**.
-- Olvidas la clave y pierdes todos los equipos: **solo con un respaldo XML**.
+- Olvidas la clave y tienes tu código: **sí**, con tu correo y el código, desde cualquier equipo, aunque hayas perdido los demás. Se cierran las otras sesiones y recibes un código nuevo: cada código sirve para recuperar una sola vez.
+- Tu cuenta es anterior a la versión 1.5.1: para lo anterior hace falta que antes generes un código nuevo desde un equipo ya conectado; la app lo pide. Mientras tanto, tu código solo sirve en un equipo ya conectado.
 - Olvidas la clave y pierdes el código: **solo con un respaldo XML**, o exportando desde un equipo que siga con la app abierta. Si hay proyectos ocultos y el candado está cerrado, exportar pide la clave.
 - Borras algo por error: **solo con un respaldo XML**.
 - Borras la cuenta: **no en el servidor**; queda lo que tenga cada equipo.
-- Te quitan la activación: no se borra nada; lo de tus equipos sigue ahí y se puede exportar.
+- Te desactivan la cuenta: no se borra nada; lo de tus equipos sigue ahí y se puede exportar.
 - Un respaldo XML solo se puede **importar** con la cuenta activada; exportarlo, siempre.
 - Sin cuenta, olvidas la clave de ese equipo: **no**, salvo lo que tengas en un respaldo XML.
 - Sin cuenta, pierdes el equipo o desinstalas en Android: **solo con un respaldo XML**.
 
-Nadie, tampoco el responsable, puede restablecer tu clave ni leer tus datos. No hay recuperación por correo.
+Nadie, tampoco el responsable, puede darte acceso a tus datos si pierdes la clave y el código: no puede leerlos. Pero **quien tenga tu correo y tu código puede poner otra clave, ver tus datos y dejarte fuera**: guarda el código con el mismo cuidado que la clave. No hay recuperación por correo.
 
 ## Qué no hace esta app
 
@@ -115,7 +117,7 @@ Nadie, tampoco el responsable, puede restablecer tu clave ni leer tus datos. No 
 - Los **proyectos ocultos** no son otro cifrado: quien tenga tu clave los ve.
 - No hace respaldos sola: avisa cada semana para que los hagas tú.
 - No garantiza disponibilidad. El servicio es gratuito: puede fallar, pausarse o cerrar. Lo de tus equipos sigue funcionando.
-- No da espacio ilimitado: cada cuenta tiene 20 MB de datos cifrados, y el servidor, un tope para todos. El administrador puede suspender una cuenta o quitarle la activación: deja de sincronizar y no se borra nada.
+- No da espacio ilimitado: cada cuenta tiene 20 MB de datos cifrados, y el servidor, un tope para todos. El administrador puede desactivar una cuenta: deja de sincronizar y no se borra nada.
 
 ## Menores
 
