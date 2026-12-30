@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.5.2 (2026-12-30)
+
+- **Tablero en pantallas anchas:** las columnas ocupan todo el ancho, sin dejar un hueco a la derecha.
+- **Entrada en celulares pequeños:** con la letra normal cabe entera sin desplazar, con **Privacidad** a la vista.
+- **Reporte PDF:** el pie de página queda separado del último texto.
+
 ## 1.5.1 (2026-12-29)
 
 - **Recuperar la cuenta desde cualquier equipo:** **Olvidé mi clave** pide el correo y el código de recuperación, y deja poner otra clave. Se cierran las demás sesiones y recibes un código nuevo.
