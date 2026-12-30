@@ -36,7 +36,7 @@ En **iPhone**, abre la dirección en Safari, toca **Compartir** y **Agregar a in
 Descarga la app solo desde aquí. Cada versión publica la suma SHA-256 de sus archivos. En Windows puedes comprobarla con PowerShell:
 
 ```powershell
-Get-FileHash .\WRCP-Todo-1.5.0-Instalador.exe
+Get-FileHash .\WRCP-Todo-1.5.1-Instalador.exe
 ```
 
 ## Probar y activar
@@ -61,7 +61,13 @@ Puedes exportar tus datos en cualquier momento, también sin activar.
 - Con una cuenta, se cifran **antes** de subir: ni quien administra el servidor puede leerlos.
 - Cada cuenta tiene 20 MB, que alcanzan para miles de actividades.
 
-**Nadie puede recuperar tu clave.** Si la olvidas y tampoco tienes tu código de recuperación o tus equipos, solo sirve un respaldo XML. Guarda el código fuera del equipo.
+### Si olvidas tu clave
+
+Toca **Olvidé mi clave** y escribe tu correo y tu **código de recuperación**: pones otra clave desde cualquier equipo y recibes un código nuevo.
+
+- La app muestra el código al crear la cuenta. Puedes generar otro en **Cuenta**, con tu clave. Si tu cuenta es anterior a la 1.5.1, genera uno nuevo.
+- **Guárdalo fuera del equipo y cuídalo como tu clave:** quien tenga tu correo y tu código puede entrar en tu cuenta.
+- Sin la clave y sin el código nadie puede recuperar tus datos, tampoco el administrador. Solo sirve un respaldo XML, o exportar desde un equipo que siga con la app abierta.
 
 El detalle está en el [aviso de privacidad](PRIVACIDAD.md).
 
