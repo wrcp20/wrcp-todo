@@ -34,7 +34,7 @@
 - **Olvidé mi clave** explica dónde usar el código de recuperación.
 - **Bloqueo por inactividad** a los 15 minutos, sin perder lo que estabas escribiendo.
 - El teclado no aprende tus claves. En Android 13 o posterior, la app sale en blanco en la lista de apps recientes.
-- El aviso de privacidad explica la activación y el riesgo propio de la versión web.
+- El aviso de privacidad explica la activación.
 
 ## 1.4.2 (2026-12-29)
 
