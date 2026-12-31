@@ -2,7 +2,7 @@
 
 ## 1.5.4 (2026-12-30)
 
-- **Aviso de privacidad** más corto: sale el apartado sobre la versión web y se simplifica cómo reclamar.
+- **Aviso de privacidad** actualizado.
 
 ## 1.5.3 (2026-12-30)
 
