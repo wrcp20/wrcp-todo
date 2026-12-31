@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.6.0 (2026-12-31)
+
+- **Aviso de versión nueva (exe y APK):** cuando sale una versión, la lista de proyectos lo dice. **Descargar** abre su página, con los cambios y los archivos; **Ahora no** la calla 7 días, salvo que salga otra. La app no descarga ni instala nada sola.
+- **Buscar actualizaciones** (menú ⋮): comprueba al momento y permite apagar **Avisarme de versiones nuevas**.
+- Para saberlo, la app pregunta a GitHub como máximo una vez al día, sin enviar datos. El aviso de privacidad lo explica.
+- El aviso empieza a funcionar desde esta versión: quien tenga una anterior se entera como hasta ahora.
+- **Menú de sitios (☰), solo para quien tiene permiso:** lo ven el administrador y las cuentas que al activarlas tenían un correo `@uta.edu.ec`. A los demás no les aparece el botón, tampoco en la versión de prueba; el Navegador no cambia.
+- El permiso se decide en el servidor al activar la cuenta: cambiar el correo después no lo da. Desactivar la cuenta lo quita, y sin permiso la app borra la copia del menú del equipo.
+- El menú se descarga con la sesión de la cuenta. Más adelante, las versiones anteriores dejarán de recibir sus cambios: conviene actualizar.
+- **Android:** si una página no puede abrirse en el Navegador, la app ya no la deja en blanco: explica por qué y puedes **Reintentar** o **Abrir en tu navegador**.
+
 ## 1.5.4 (2026-12-30)
 
 - **Aviso de privacidad** actualizado.

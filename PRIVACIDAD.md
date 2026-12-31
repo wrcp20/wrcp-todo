@@ -1,6 +1,6 @@
 # Privacidad
 
-App WRCP-Todo. Fecha del aviso: 30 de diciembre de 2026.
+App WRCP-Todo. Fecha del aviso: 31 de diciembre de 2026.
 
 ## En resumen
 
@@ -9,6 +9,7 @@ App WRCP-Todo. Fecha del aviso: 30 de diciembre de 2026.
 - Con cuenta, tus datos se cifran antes de salir: el servidor no puede leerlos.
 - El código de la app no es público. La app y su documentación se descargan del repositorio público https://github.com/wrcp20/wrcp-todo.
 - Tu correo y datos técnicos se usan para darte el servicio y protegerlo. No hay publicidad ni analítica.
+- El exe y el APK consultan GitHub como máximo una vez al día para saber si hay una versión nueva. GitHub ve tu dirección IP; no se le envían datos. Se apaga en **⋮ > Buscar actualizaciones**.
 - El administrador ve tu correo, fechas, espacio usado y si tu cuenta está activada o espera activación, no tus proyectos.
 - Si olvidas la clave, con tu correo y tu código de recuperación pones otra desde cualquier equipo. Sin el código ni un equipo que siga abierto, solo un respaldo XML recupera tus datos.
 - Puedes ver, llevarte y borrar tus datos, y reclamar.
@@ -25,11 +26,12 @@ El código de la app no es público. La app se descarga, con su documentación, 
 - La base de datos de tus proyectos, cifrada. Se abre con la clave de tu cuenta o, sin cuenta, con la clave de ese equipo.
 - Si tienes cuenta, un archivo `cuenta.json` (en la web, un registro del navegador) con tu correo y el identificador de la cuenta, sin cifrar, y las llaves envueltas, que no sirven sin tu clave o tu código.
 - Antes de convertir datos de una versión anterior, una copia cifrada de la base. **Cerrar sesión** no la borra.
-- Sin cifrar: el tema, si ves cada proyecto como lista o tablero, la copia del menú de Sitios y la página de inicio del Navegador.
+- Sin cifrar: el tema, si ves cada proyecto como lista o tablero, la copia del menú de Sitios (solo si tu cuenta puede verlo) y la página de inicio del Navegador.
 - Sin cifrar y fuera de la base: las sesiones, cookies y archivos temporales de los sitios que abres en el Navegador. Se borran con **Cerrar sesiones y borrar datos**.
+- En el exe y el APK, dentro de la base cifrada: cuándo fue la última consulta de versiones, la última versión vista, la que dejaste para después y hasta cuándo, y si apagaste el aviso. No se sincroniza.
 - Los respaldos XML y los reportes PDF que exportes no van cifrados: quien tenga el archivo puede leerlo.
 
-En la **versión web**, la base también se guarda cifrada, en el almacenamiento del navegador (IndexedDB). El navegador guarda además sin cifrar el tema, la vista de lista o tablero, la copia del menú de Sitios y que ya viste el aviso para agregarla a la pantalla de inicio. Safari puede borrar los datos de un sitio que no usas: la copia del servidor es la que vale. **Cerrar sesión** quita la base y el registro de la cuenta.
+En la **versión web**, la base también se guarda cifrada, en el almacenamiento del navegador (IndexedDB). El navegador guarda además sin cifrar el tema, la vista de lista o tablero, la copia del menú de Sitios (solo si tu cuenta puede verlo) y que ya viste el aviso para agregarla a la pantalla de inicio. Safari puede borrar los datos de un sitio que no usas: la copia del servidor es la que vale. **Cerrar sesión** quita la base y el registro de la cuenta.
 
 La copia en la nube de Android no incluye los datos de la app.
 
@@ -42,6 +44,7 @@ Solo si creas una cuenta:
 - La llave de tu cuenta, envuelta con tu clave y con tu código de recuperación.
 - Una huella del código de recuperación, para comprobar que quien pide recuperar la cuenta lo tiene: con ella no se abre nada. El código no sale de tu equipo; al recuperar, el equipo envía una prueba calculada a partir de él, que no sirve para abrir tus datos.
 - Si tu cuenta está activada o espera activación. Mientras espera, el servidor no recibe tus proyectos.
+- Si tu cuenta puede ver el menú de Sitios. Se decide al activarla, según si tu correo termina en @uta.edu.ec.
 - Tus datos, cifrados en tu equipo, incluidos los que borraste (como una marca cifrada de borrado). Solo con la cuenta activada.
 - Cuánto ocupas y cuántos registros tienes.
 - Por cada sesión abierta, la dirección IP, el identificador del programa que se conecta y las horas.
@@ -69,7 +72,8 @@ Dar tu correo y una clave es necesario para tener cuenta; si no quieres darlos, 
 - **Supabase** (Supabase Pte. Ltd.): aloja las cuentas, la base de datos y el menú de Sitios. Trata los datos por encargo del responsable. Según su política, puede tratarlos en Estados Unidos, Singapur y otros países donde opera, que pueden no proteger los datos igual que el tuyo. https://supabase.com/privacy
 - **Cloudflare Pages** (Cloudflare, Inc.): sirve la versión web. Como cualquier sitio, ve tu dirección IP, el navegador y qué archivos pide. No recibe tu correo, tu clave ni tus datos. La página no carga nada de otros sitios, salvo tu servidor de Supabase y la verificación de Turnstile.
 - **Cloudflare Turnstile** (Cloudflare, Inc.): interviene cuando la app muestra la verificación de seguridad, para comprobar que eres una persona: al crear la cuenta, entrar en un equipo nuevo (también después de recuperarla), entrar con una clave cambiada en otro equipo, cambiar la clave, guardar un código de recuperación nuevo, borrar la cuenta, volver a entrar o, si eres administrador, guardar el menú de Sitios. Recibe señales técnicas de tu equipo, como la dirección IP, las características de la conexión cifrada, el identificador del navegador y la página desde la que se pide; según Cloudflare, las usa para detectar robots y para mejorar esa detección. No recibe tu correo, tu clave ni tus datos. En el exe y el APK la verificación es una página aparte, que también sirve Cloudflare; en la web se muestra dentro de la propia app. Su anexo de privacidad: https://www.cloudflare.com/turnstile-privacy-policy/
-- **El menú de Sitios:** con la cuenta activada, la app lo descarga de Supabase cada vez que entras. Supabase ve entonces tu dirección IP. En la versión de prueba no se usa. Qué enlaces tiene lo decide el administrador, que puede cambiarlo para todas las personas: comprueba la dirección antes de escribir una contraseña en un sitio.
+- **GitHub** (GitHub, Inc.): el exe y el APK le preguntan cuál es la última versión publicada, por sí solos como máximo una vez al día y además cuando pulsas **⋮ > Buscar actualizaciones**. GitHub ve tu dirección IP y la hora. La consulta no lleva tu correo, tu clave, tus datos ni ningún identificador tuyo o del equipo. Se hace con o sin cuenta. Base: interés legítimo en que uses una versión al día. Para que no salga sola, apaga **Avisarme de versiones nuevas** en **⋮ > Buscar actualizaciones**. La versión web no consulta. GitHub trata esos datos según su política: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+- **El menú de Sitios:** solo lo ven el administrador y las cuentas que al activarlas tenían un correo @uta.edu.ec. Para ellas, la app lo descarga de Supabase con la sesión de la cuenta cada vez que entras, y Supabase ve entonces tu dirección IP y de qué cuenta es. A los demás no les aparece, tampoco en la versión de prueba, y la app borra la copia que hubiera en el equipo. Qué enlaces tiene lo decide el administrador, que puede cambiarlo para todas las personas: comprueba la dirección antes de escribir una contraseña en un sitio.
 - **Los sitios que abres en el Navegador** (en la web, en una pestaña nueva) reciben tus datos según sus propias políticas. Los componentes del sistema que muestran las páginas (Android System WebView y Microsoft Edge WebView2) se rigen por las condiciones de Google y de Microsoft.
 
 ## Cuánto se conserva
@@ -78,7 +82,7 @@ Dar tu correo y una clave es necesario para tener cuenta; si no quieres darlos, 
 - Los registros técnicos de Supabase: con el plan gratuito, un día.
 - Supabase puede guardar además en la base un historial de accesos con tu correo, las acciones y sus horas. Si está activado, **borrar la cuenta no borra ese historial**: pide al responsable que lo borre.
 - Con el plan gratuito, Supabase no hace copias automáticas de la base. Si el responsable guarda copias propias, pregúntale cuánto las conserva.
-- Lo que está en tus equipos: hasta que lo borres tú. Borrar la cuenta no lo borra. **Cerrar sesión** quita de ese equipo la base y `cuenta.json`, cuando el servidor ya lo tiene todo; quedan las copias cifradas previas a una actualización, el tema, la página de inicio del Navegador, lo que hayas exportado y, si no marcas la casilla, las sesiones de los sitios. En Android se borra al desinstalar; en Windows, desinstalar no borra la carpeta de datos; en la web, al borrar los datos del sitio en el navegador.
+- Lo que está en tus equipos: hasta que lo borres tú. Borrar la cuenta no lo borra. **Cerrar sesión** quita de ese equipo la base, `cuenta.json` y la copia del menú de Sitios, cuando el servidor ya lo tiene todo; quedan las copias cifradas previas a una actualización, el tema, la página de inicio del Navegador, lo que hayas exportado y, si no marcas la casilla, las sesiones de los sitios. En Android se borra al desinstalar; en Windows, desinstalar no borra la carpeta de datos; en la web, al borrar los datos del sitio en el navegador.
 
 ## Tus derechos
 
