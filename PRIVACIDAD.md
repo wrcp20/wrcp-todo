@@ -1,6 +1,6 @@
 # Privacidad
 
-App WRCP-Todo. Fecha del aviso: 29 de diciembre de 2026.
+App WRCP-Todo. Fecha del aviso: 30 de diciembre de 2026.
 
 ## En resumen
 
@@ -32,10 +32,6 @@ El código de la app no es público. La app se descarga, con su documentación, 
 En la **versión web**, la base también se guarda cifrada, en el almacenamiento del navegador (IndexedDB). El navegador guarda además sin cifrar el tema, la vista de lista o tablero, la copia del menú de Sitios y que ya viste el aviso para agregarla a la pantalla de inicio. Safari puede borrar los datos de un sitio que no usas: la copia del servidor es la que vale. **Cerrar sesión** quita la base y el registro de la cuenta.
 
 La copia en la nube de Android no incluye los datos de la app.
-
-## La versión web y su riesgo
-
-En la web, el código de la app llega del sitio en cada visita. **Quien controle la cuenta de Cloudflare o el código desde el que se publica podría cambiarlo y capturar tu clave al escribirla.** El cifrado no protege de eso. El exe y el APK no tienen ese riesgo: su código es el que instalaste. Quien administra el sitio debe usar verificación en dos pasos en Cloudflare y en GitHub.
 
 ## Qué se guarda en el servidor
 
@@ -91,7 +87,7 @@ Puedes pedir ver tus datos, corregirlos, borrarlos, llevártelos, limitar su uso
 - **Verlos y corregirlos:** tus proyectos, en la app. El correo no se puede cambiar, porque forma parte del cálculo de tu clave: borra la cuenta, crea otra con el correo correcto y une los datos de tu equipo.
 - **Llevártelos:** **Exportar respaldo** genera un XML con tus proyectos.
 - **Borrarlos:** **Cuenta > Borrar mi cuenta**. También puedes pedirlo al contacto.
-- **Reclamar:** primero al responsable. Si no responde o no estás conforme, ante la autoridad de protección de datos: en Ecuador, la Superintendencia de Protección de Datos Personales; en la Unión Europea, la autoridad del país donde vives, trabajas o donde ocurrió el hecho.
+- **Reclamar:** si no estás conforme, escribe al contacto.
 
 No se toman decisiones sobre ti ni se hacen perfiles de forma automática. La verificación contra robots sí es automática: si te rechaza siendo una persona, escribe al contacto.
 

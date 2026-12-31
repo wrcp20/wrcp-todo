@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.5.4 (2026-12-30)
+
+- **Aviso de privacidad** más corto: sale el apartado sobre la versión web y se simplifica cómo reclamar.
+
 ## 1.5.3 (2026-12-30)
 
 - **Enlaces en la versión web (iPhone y navegadores):** los sitios de **☰ Sitios** ya se abren, y una actividad con enlace tiene el botón **Abrir**.
