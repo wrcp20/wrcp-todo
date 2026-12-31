@@ -21,7 +21,7 @@ Este repositorio tiene la documentación y las descargas. El código de la aplic
 
 ## Qué hace
 
-Funciones de la versión 1.5.2.
+Funciones de la versión 1.5.3.
 
 ### Proyectos y actividades
 
@@ -125,7 +125,7 @@ El navegador integrado necesita WebView2. Windows 11 ya lo trae; en Windows 10, 
 **Comprueba la descarga (opcional).** Descarga la app solo desde aquí. Cada versión publica la suma SHA-256 de sus archivos; en Windows se comprueba con PowerShell:
 
 ```powershell
-Get-FileHash .\WRCP-Todo-1.5.2-Instalador.exe
+Get-FileHash .\WRCP-Todo-1.5.3-Instalador.exe
 ```
 
 ### 2. Crea tu cuenta

@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.5.3 (2026-12-30)
+
+- **Enlaces en la versión web (iPhone y navegadores):** los sitios de **☰ Sitios** ya se abren, y una actividad con enlace tiene el botón **Abrir**.
+- Si el navegador bloquea la pestaña nueva, sale un aviso con el enlace para tocarlo.
+- En una actividad puedes escribir el enlace sin https://: la app lo agrega.
+- Los submenús de ☰ Sitios se abren con un solo toque y el botón se lee bien en pantallas anchas.
+
 ## 1.5.2 (2026-12-30)
 
 - **Tablero en pantallas anchas:** las columnas ocupan todo el ancho, sin dejar un hueco a la derecha.
