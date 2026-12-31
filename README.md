@@ -197,7 +197,6 @@ La versión web se actualiza sola: cuando haya una nueva, la app te avisa para r
 - Quien administra el servidor ve tu correo, fechas y espacio usado. **No puede leer tus proyectos ni tu clave.**
 - Cada cuenta tiene 20 MB, que alcanzan para miles de actividades.
 - La app no protege un equipo con programas maliciosos ni uno que dejas abierto.
-- En la versión web, el código llega del sitio en cada visita. Si quieres depender menos de eso, usa la app de Windows o Android.
 - El servicio es gratuito y no garantiza disponibilidad. Conserva tus respaldos.
 
 El detalle está en el [aviso de privacidad](PRIVACIDAD.md).
