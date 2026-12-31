@@ -21,7 +21,7 @@ Este repositorio tiene la documentación y las descargas. El código de la aplic
 
 ## Qué hace
 
-Funciones de la versión 1.5.4.
+Funciones de la versión 1.6.0.
 
 ### Proyectos y actividades
 
@@ -71,7 +71,7 @@ Ninguno de los dos va cifrado: guárdalos en un lugar seguro.
 ### Navegador y sitios
 
 - **Navegador con pestañas** dentro de la app, en Windows y Android.
-- **☰ Sitios:** un menú de enlaces que prepara el administrador. En la web, cada sitio se abre en una pestaña nueva.
+- **☰ Sitios:** un menú de enlaces que prepara el administrador. Solo aparece en las cuentas con permiso. En la web, cada sitio se abre en una pestaña nueva.
 
 ### Privacidad y seguridad
 
@@ -125,7 +125,7 @@ El navegador integrado necesita WebView2. Windows 11 ya lo trae; en Windows 10, 
 **Comprueba la descarga (opcional).** Descarga la app solo desde aquí. Cada versión publica la suma SHA-256 de sus archivos; en Windows se comprueba con PowerShell:
 
 ```powershell
-Get-FileHash .\WRCP-Todo-1.5.4-Instalador.exe
+Get-FileHash .\WRCP-Todo-1.6.0-Instalador.exe
 ```
 
 ### 2. Crea tu cuenta
@@ -167,7 +167,8 @@ Si ese equipo ya tenía proyectos sin cuenta, ábrelo con su clave y entra desde
 | Guardar un respaldo | **⋮ > Exportar respaldo**, o su botón en pantallas anchas |
 | Recuperar un respaldo | **⋮ > Importar respaldo**, o su botón. Necesita la cuenta activada |
 | Ocultar un proyecto | Edítalo y marca **Proyecto oculto**. Se ve al abrir el candado con tu clave |
-| Abrir un sitio | **☰ Sitios** |
+| Abrir un sitio | **☰ Sitios**, si tu cuenta tiene permiso |
+| Saber si hay una versión nueva | **⋮ > Buscar actualizaciones**, en Windows y Android |
 | Cambiar la clave o el código | **⋮ > Cuenta** |
 | Dejar la app cerrada con clave | **⋮ > Bloquear ahora** |
 | Quitar tus datos de un equipo | **⋮ > Cerrar sesión**. Siguen en tu cuenta |
@@ -189,6 +190,8 @@ Si ese equipo ya tenía proyectos sin cuenta, ábrelo con su clave y entra desde
 1. Exporta un respaldo XML y guárdalo fuera del equipo.
 2. Instala la versión nueva encima, **sin desinstalar**. En Android, desinstalar borra los datos de ese celular.
 3. Actualiza todos tus equipos.
+
+Desde la 1.6.0, la app de Windows y Android avisa cuando hay una versión nueva y **Descargar** abre su página. No instala nada sola.
 
 La versión web se actualiza sola: cuando haya una nueva, la app te avisa para recargar.
 
