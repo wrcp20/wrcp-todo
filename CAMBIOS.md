@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.7.0 (2026-12-31)
+
+- **Conectar con Claude (exe de Windows):** en **Cuenta**, con la cuenta activada, eliges proyectos y Claude Code puede verlos y mover sus actividades: crear, cambiar de etapa, marcar pasos y comentar. No puede borrar ni tocar la cuenta.
+- Lo que escribe Claude llega a tus equipos con la sincronización normal y lleva una observación que empieza por «Claude:».
+- Los proyectos ocultos y los que no elijas no existen para Claude; ocultar o borrar uno lo quita de los elegidos. Puedes cambiar la elección o **Desconectar** cuando quieras; también se desconecta al cerrar sesión, dejar o borrar la cuenta.
+- **Carpeta y proyecto:** pide a Claude que vincule la carpeta de un código con su proyecto; desde ahí lista y crea en él sin que lo digas y responde cuál usó. Si trabajas en una actividad, la mueve al empezar, comenta el commit o PR al avanzar y pregunta antes de cerrarla.
+- **Lo que Claude lee se envía a Anthropic.** En la PC queda la llave de tu cuenta, cifrada por Windows. El aviso de privacidad lo explica.
+- El instalador trae el programa y, si Claude Code lo tiene abierto, lo cierra al actualizar: abre después una sesión nueva.
+
 ## 1.6.0 (2026-12-31)
 
 - **Aviso de versión nueva (exe y APK):** cuando sale una versión, la lista de proyectos lo dice. **Descargar** abre su página, con los cambios y los archivos; **Ahora no** la calla 7 días, salvo que salga otra. La app no descarga ni instala nada sola.

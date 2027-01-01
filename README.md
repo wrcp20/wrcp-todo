@@ -21,7 +21,7 @@ Este repositorio tiene la documentación y las descargas. El código de la aplic
 
 ## Qué hace
 
-Funciones de la versión 1.6.0.
+Funciones de la versión 1.7.0.
 
 ### Proyectos y actividades
 
@@ -73,6 +73,12 @@ Ninguno de los dos va cifrado: guárdalos en un lugar seguro.
 - **Navegador con pestañas** dentro de la app, en Windows y Android.
 - **☰ Sitios:** un menú de enlaces que prepara el administrador. Solo aparece en las cuentas con permiso. En la web, cada sitio se abre en una pestaña nueva.
 
+### Claude Code (Windows)
+
+- Conecta Claude Code con los proyectos que elijas para consultar, crear, mover de etapa, marcar pasos y comentar. No puede borrar.
+- Lo que escribe llega a todos tus equipos, marcado con «Claude:».
+- **Lo que Claude lee se envía a Anthropic.** Elige solo los proyectos que quieras compartir; puedes desconectarlo cuando quieras.
+
 ### Privacidad y seguridad
 
 - Tus datos se guardan cifrados, y con cuenta se cifran **antes** de subir.
@@ -91,6 +97,7 @@ Ninguno de los dos va cifrado: guárdalos en un lugar seguro.
 | Funciona sin internet | Sí | Sí | No: la necesita para abrirse |
 | Usar sin cuenta (prueba) | Sí | Sí | No |
 | Navegador con pestañas | Sí | Sí | No |
+| Conectar con Claude Code | Sí | No | No |
 
 ## Empezar paso a paso
 
@@ -125,7 +132,7 @@ El navegador integrado necesita WebView2. Windows 11 ya lo trae; en Windows 10, 
 **Comprueba la descarga (opcional).** Descarga la app solo desde aquí. Cada versión publica la suma SHA-256 de sus archivos; en Windows se comprueba con PowerShell:
 
 ```powershell
-Get-FileHash .\WRCP-Todo-1.6.0-Instalador.exe
+Get-FileHash .\WRCP-Todo-1.7.0-Instalador.exe
 ```
 
 ### 2. Crea tu cuenta
@@ -168,6 +175,7 @@ Si ese equipo ya tenía proyectos sin cuenta, ábrelo con su clave y entra desde
 | Recuperar un respaldo | **⋮ > Importar respaldo**, o su botón. Necesita la cuenta activada |
 | Ocultar un proyecto | Edítalo y marca **Proyecto oculto**. Se ve al abrir el candado con tu clave |
 | Abrir un sitio | **☰ Sitios**, si tu cuenta tiene permiso |
+| Usar tus proyectos desde Claude Code | En Windows, **⋮ > Cuenta > Conectar con Claude** y sigue los pasos. No marques «permitir siempre» en lo que escribe |
 | Saber si hay una versión nueva | **⋮ > Buscar actualizaciones**, en Windows y Android |
 | Cambiar la clave o el código | **⋮ > Cuenta** |
 | Dejar la app cerrada con clave | **⋮ > Bloquear ahora** |
