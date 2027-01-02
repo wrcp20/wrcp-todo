@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.8.0 (2027-01-01)
+
+- **Claude en la nube (exe, APK y web):** en **Cuenta**, con la cuenta activada, eliges hasta 10 proyectos y creas un código de conexión. Claude, desde el celular, la web o cualquier PC, puede ver y mover sus actividades aunque la app esté cerrada: crear, cambiar de etapa, marcar pasos, agregar pasos y comentar. No puede borrar ni tocar la cuenta.
+- Lo que Claude escribe llega a tus equipos con la sincronización y lleva una observación que empieza por «Claude:».
+- Ves las conexiones y cuándo se usaron, y puedes **desconectar** una o todas. Cambiar la clave de la cuenta o recuperarla desconecta todo: hay que volver a conectar.
+- **Cloudflare ve los proyectos compartidos mientras atiende cada pedido y Anthropic, lo que Claude lee.** Los demás siguen cifrados como hasta ahora. El aviso de privacidad lo explica.
+- No es lo mismo que **Conectar con Claude**, el programa que corre en tu PC (exe), que sigue igual.
+- Las versiones anteriores siguen funcionando.
+
 ## 1.7.0 (2026-12-31)
 
 - **Conectar con Claude (exe de Windows):** en **Cuenta**, con la cuenta activada, eliges proyectos y Claude Code puede verlos y mover sus actividades: crear, cambiar de etapa, marcar pasos y comentar. No puede borrar ni tocar la cuenta.
