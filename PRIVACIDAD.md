@@ -1,12 +1,13 @@
 # Privacidad
 
-App WRCP-Todo. Fecha del aviso: 31 de diciembre de 2026.
+App WRCP-Todo. Fecha del aviso: 1 de enero de 2027.
 
 ## En resumen
 
 - Sin una cuenta activada por el administrador, la app es una versión de prueba: 1 proyecto y 5 actividades. La versión web además necesita cuenta.
 - La cuenta activada sincroniza tus equipos.
 - Con cuenta, tus datos se cifran antes de salir: el servidor no puede leerlos.
+- Con **Claude en la nube** puedes compartir los proyectos que elijas para pedir tareas desde el celular o la web. Mientras atiende cada pedido, Cloudflare ve esos proyectos; Anthropic recibe lo que Claude lee. Solo pasa si tú lo conectas.
 - El código de la app no es público. La app y su documentación se descargan del repositorio público https://github.com/wrcp20/wrcp-todo.
 - Tu correo y datos técnicos se usan para darte el servicio y protegerlo. No hay publicidad ni analítica.
 - En el exe de Windows puedes conectar Claude Code a los proyectos que elijas. Lo que Claude lee se envía a Anthropic. Solo pasa si tú lo conectas.
@@ -50,11 +51,12 @@ Solo si creas una cuenta:
 - Si tu cuenta puede ver el menú de Sitios. Se decide al activarla, según si tu correo termina en @uta.edu.ec.
 - Tus datos, cifrados en tu equipo, incluidos los que borraste (como una marca cifrada de borrado). Solo con la cuenta activada.
 - Cuánto ocupas y cuántos registros tienes.
+- Solo si usas Claude en la nube: una copia cifrada de cada proyecto compartido, con una llave distinta de la de tu cuenta; lo que Claude pide cambiar, cifrado, hasta que uno de tus equipos lo aplica o lo descarta; tu elección de proyectos y esa llave, cifradas con la de tu cuenta; y de cada conexión, la huella de su secreto y las fechas de alta y de último uso. Del código de conexión se guarda una huella y un paquete cifrado que solo abre quien tiene el código; se borran al usarlo y, si caduca sin usarse, la siguiente vez que tu cuenta usa Claude en la nube.
 - Por cada sesión abierta, la dirección IP, el identificador del programa que se conecta y las horas.
 
 ## Qué puede ver el servidor y qué no
 
-Puede ver: tu correo, cuántos registros hay, su tamaño, el orden y la hora en que cambian, y la dirección IP desde la que te conectas.
+Puede ver: tu correo, cuántos registros hay, su tamaño, el orden y la hora en que cambian, y la dirección IP desde la que te conectas. Con Claude en la nube, además cuántos proyectos compartes, su tamaño, cuántas conexiones y pedidos hay y cuándo se usan.
 
 No puede ver: nombres de proyectos, textos, fechas internas, estados, qué es cada registro, tu clave ni tu código de recuperación.
 
@@ -72,11 +74,25 @@ Lo que Claude lee de los proyectos elegidos —nombre y descripción del proyect
 
 **Desinstalar** la app borra `conexion.dat`, la llave. En `%LOCALAPPDATA%\WRCP-Todo-MCP` quedan la copia cifrada, que ya no se puede abrir, y un archivo vacío (`uso.lock`). La sesión del programa no se cierra sola en el servidor (cambia la clave para cerrarla) y el registro en Claude Code se quita con `claude mcp remove --scope user wrcp-todo`.
 
+## Claude en la nube
+
+**Cuenta > Claude en la nube** (exe, APK y web, con la cuenta activada) deja que Claude vea y cambie, desde el celular o la web y sin la app abierta, las actividades de los proyectos que elijas (hasta 10, sin los ocultos). No puede borrar ni tocar tu cuenta. Está apagado hasta que creas un código de conexión.
+
+- Lo compartido de cada proyecto es su nombre y descripción, los tipos de actividad que usa y los de fábrica, y sus actividades con título, detalles, etapa, prioridad, pasos, observaciones, historial, fechas e identificadores. Si un proyecto es muy grande, la copia se recorta y lo dice. Los demás proyectos no salen con esa llave.
+- **Cloudflare** ejecuta el programa que atiende a Claude. Durante cada pedido tiene esos proyectos descifrados en su memoria; ve la dirección IP desde la que abres la página del código y desde la que llegan los pedidos (la de Anthropic o, con Claude Code, la de tu equipo); no anota en sus registros textos de tareas, códigos ni llaves. De cada autorización guarda, cifrados, los datos para volver a leer, entre ellos la llave de la nube; después de desconectar pueden quedar en Cloudflare hasta 30 días, ya sin servir para entrar. Su política: https://www.cloudflare.com/privacypolicy/
+- **Anthropic** recibe lo que Claude lee, ya sin cifrar, y lo trata según su política y las condiciones de tu plan: https://www.anthropic.com/legal/privacy. No compartas lo que no quieras que reciba.
+- En Claude, no marques «permitir siempre» en los cambios: una tarea puede llevar un texto que intente dar órdenes.
+- En Claude se pega el código de conexión, **nunca** la clave de tu cuenta. El código sirve una vez y caduca a los 10 minutos.
+
+**Desconectar** (una conexión o todas) corta el acceso en el servidor al momento; al quedar sin ninguna, se borran las copias, los pedidos pendientes y la elección, y la llave de la nube no se vuelve a usar. Desconectar una sola conexión no cambia la llave: si crees que alguien te robó un código o un acceso, usa **Desconectar todo**. Cambiar la clave de la cuenta o recuperarla desconecta todo. Dejar de compartir un proyecto quita su copia en el momento; ocultarlo o borrarlo, en cuanto la app de uno de tus equipos lo ve, aunque la sincronización falle. Sin conexión con el servidor no se puede quitar: la pantalla lo avisa y se reintenta. Desactivar la cuenta impide leer; borrarla lo borra todo del servidor. Quitar el conector en Claude no borra nada: usa **Desconectar**. Cerrar sesión en un equipo no desconecta.
+
 ## Para qué se usan y con qué base
 
 - Correo, huellas de la contraseña y del código, llaves envueltas y datos cifrados: para darte la cuenta, sincronizar tus equipos y que puedas recuperarla. Base: prestar el servicio que pides al crear la cuenta (RGPD, art. 6.1.b; Ley Orgánica de Protección de Datos Personales de Ecuador, art. 7, numeral 5).
 - Dirección IP, sesiones, registros técnicos, verificación contra robots y límites de espacio: para proteger el servicio y que una persona no agote el espacio de las demás. Base: interés legítimo (RGPD, art. 6.1.f; LOPDP, art. 7, numeral 8).
 - La lista de cuentas que ve el administrador, con su correo y si esperan activación: para decidir quién usa la app completa y administrar el servicio. Base: interés legítimo.
+
+- Copias de los proyectos compartidos y pedidos de Claude: para que Claude haga lo que le pides. Base: tu consentimiento, que retiras al desconectar (RGPD, art. 6.1.a; LOPDP, art. 7, numeral 1).
 
 No se usan para otra cosa.
 
@@ -86,15 +102,17 @@ Dar tu correo y una clave es necesario para tener cuenta; si no quieres darlos, 
 
 - **Supabase** (Supabase Pte. Ltd.): aloja las cuentas, la base de datos y el menú de Sitios. Trata los datos por encargo del responsable. Según su política, puede tratarlos en Estados Unidos, Singapur y otros países donde opera, que pueden no proteger los datos igual que el tuyo. https://supabase.com/privacy
 - **Cloudflare Pages** (Cloudflare, Inc.): sirve la versión web. Como cualquier sitio, ve tu dirección IP, el navegador y qué archivos pide. No recibe tu correo, tu clave ni tus datos. La página no carga nada de otros sitios, salvo tu servidor de Supabase y la verificación de Turnstile.
-- **Cloudflare Turnstile** (Cloudflare, Inc.): interviene cuando la app muestra la verificación de seguridad, para comprobar que eres una persona: al crear la cuenta, entrar en un equipo nuevo (también después de recuperarla), entrar con una clave cambiada en otro equipo, cambiar la clave, guardar un código de recuperación nuevo, borrar la cuenta, volver a entrar, conectar Claude o, si eres administrador, guardar el menú de Sitios. Recibe señales técnicas de tu equipo, como la dirección IP, las características de la conexión cifrada, el identificador del navegador y la página desde la que se pide; según Cloudflare, las usa para detectar robots y para mejorar esa detección. No recibe tu correo, tu clave ni tus datos. En el exe y el APK la verificación es una página aparte, que también sirve Cloudflare; en la web se muestra dentro de la propia app. Su anexo de privacidad: https://www.cloudflare.com/turnstile-privacy-policy/
+- **Cloudflare Turnstile** (Cloudflare, Inc.): interviene cuando la app muestra la verificación de seguridad, para comprobar que eres una persona: al crear la cuenta, entrar en un equipo nuevo (también después de recuperarla), entrar con una clave cambiada en otro equipo, cambiar la clave, guardar un código de recuperación nuevo, borrar la cuenta, volver a entrar, conectar Claude, crear un código de Claude en la nube o, si eres administrador, guardar el menú de Sitios. Recibe señales técnicas de tu equipo, como la dirección IP, las características de la conexión cifrada, el identificador del navegador y la página desde la que se pide; según Cloudflare, las usa para detectar robots y para mejorar esa detección. No recibe tu correo, tu clave ni tus datos. En el exe y el APK la verificación es una página aparte, que también sirve Cloudflare; en la web se muestra dentro de la propia app. Su anexo de privacidad: https://www.cloudflare.com/turnstile-privacy-policy/
 - **GitHub** (GitHub, Inc.): el exe y el APK le preguntan cuál es la última versión publicada, por sí solos como máximo una vez al día y además cuando pulsas **⋮ > Buscar actualizaciones**. GitHub ve tu dirección IP y la hora. La consulta no lleva tu correo, tu clave, tus datos ni ningún identificador tuyo o del equipo. Se hace con o sin cuenta. Base: interés legítimo en que uses una versión al día. Para que no salga sola, apaga **Avisarme de versiones nuevas** en **⋮ > Buscar actualizaciones**. La versión web no consulta. GitHub trata esos datos según su política: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
-- **Anthropic** (Anthropic, PBC): solo si conectas Claude, recibe lo que Claude lee de los proyectos que elegiste. Ver [Claude (Anthropic)](#claude-anthropic).
+- **Cloudflare Workers** (Cloudflare, Inc.): solo si usas Claude en la nube, ejecuta el programa que lee y cambia los proyectos compartidos. Ver [Claude en la nube](#claude-en-la-nube).
+- **Anthropic** (Anthropic, PBC): solo si conectas Claude, recibe lo que Claude lee de los proyectos que elegiste. Ver [Claude (Anthropic)](#claude-anthropic) y [Claude en la nube](#claude-en-la-nube).
 - **El menú de Sitios:** solo lo ven el administrador y las cuentas que al activarlas tenían un correo @uta.edu.ec. Para ellas, la app lo descarga de Supabase con la sesión de la cuenta cada vez que entras, y Supabase ve entonces tu dirección IP y de qué cuenta es. A los demás no les aparece, tampoco en la versión de prueba, y la app borra la copia que hubiera en el equipo. Qué enlaces tiene lo decide el administrador, que puede cambiarlo para todas las personas: comprueba la dirección antes de escribir una contraseña en un sitio.
 - **Los sitios que abres en el Navegador** (en la web, en una pestaña nueva) reciben tus datos según sus propias políticas. Los componentes del sistema que muestran las páginas (Android System WebView y Microsoft Edge WebView2) se rigen por las condiciones de Google y de Microsoft.
 
 ## Cuánto se conserva
 
 - Tu cuenta y lo que hay en el servidor: hasta que borres la cuenta. Se borran en el momento.
+- Las copias de Claude en la nube: mientras haya alguna conexión y sigas compartiendo el proyecto. Los pedidos de Claude: hasta que un equipo tuyo los aplica o los descarta (los que tu versión de la app no entiende, a los siete días de verlos) o desconectas todo. Un código sin usar deja de servir a los 10 minutos. La autorización que guarda Cloudflare: hasta 30 días después de dejar de usarse.
 - Los registros técnicos de Supabase: con el plan gratuito, un día.
 - Supabase puede guardar además en la base un historial de accesos con tu correo, las acciones y sus horas. Si está activado, **borrar la cuenta no borra ese historial**: pide al responsable que lo borre.
 - Con el plan gratuito, Supabase no hace copias automáticas de la base. Si el responsable guarda copias propias, pregúntale cuánto las conserva.
